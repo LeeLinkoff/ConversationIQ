@@ -1,0 +1,4 @@
+* Set speaker to "CABLE Input (VB-Audio Virtual Cable)"
+
+* Keep Microphone set to "Microphone Array ..."
+
