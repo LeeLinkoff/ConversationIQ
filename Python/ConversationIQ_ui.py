@@ -289,8 +289,16 @@ class App:
         env = load_env()
         if env.get("DEEPGRAM_API_KEY"):
             self.dg_key.insert(0, env["DEEPGRAM_API_KEY"])
+
         if env.get("OPENAI_API_KEY"):
             self.oai_key.insert(0, env["OPENAI_API_KEY"])
+
+        if env.get("PROMPT"):
+            self.system_prompt.delete("1.0", tk.END)
+            self.system_prompt.insert("1.0", env["PROMPT"])
+        else:
+            self.system_prompt.insert("1.0","You are listening to a live conversation. Answer questions about what you hear. Be concise.  dont repaet what they say.  give me consie answers to questions. you give me concise concreate answersmto technical questions they ask. you ANSWER QUESTIONS BY GIVING ME ANSWERS YOU LOOK UP")
+        
         self.devices = find_stereo_mix()
         for idx, name in self.devices:
             self.device_var.set(name)
@@ -338,7 +346,6 @@ class App:
 
         tk.Label(opts_frame, text="Constraints:").grid(row=2, column=0, sticky='nw')
         self.system_prompt = tk.Text(opts_frame, width=50, height=4)
-        self.system_prompt.insert("1.0", "You are listening to a live conversation. Answer questions about what you hear. Be concise.")
         self.system_prompt.grid(row=2, column=1, padx=6, pady=2, sticky='w')
 
         # Controls
